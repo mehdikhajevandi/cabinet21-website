@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { DatabaseSync } from 'node:sqlite';
+import worker from './worker.mjs';
+
+const SECRET='local-test-secret-not-real-123456';
+const db = new DatabaseSync(':memory:');
+const DB={prepare(sql){
+  let params=[];
+  return {bind(...p){params=p;return this;},async run(){const r=db.prepare(sql).run(...params);return {success:true,meta:{changes:Number(r.changes)}};},async all(){return {success:true,results:db.prepare(sql).all(...params)};}};
+}};
+const limiter={limit:async()=>({success:true})};
+const env={INBOX_DB:DB,ADMIN_INBOX_KEY:SECRET,CONTACT_LIMIT:limiter,ADMIN_LIMIT:limiter,ASSETS:{fetch:async()=>new Response('<html>Admin</html>')}};
+const url='https://cabinet21.example/api/messages';
+const data={name:'آزمایش',phone:'۰۹۱۲۰۰۰۰۰۰۰',email:'test@example.invalid',message:'تست خصوصی'};
+const get=(secret,query='')=>new Request(url+query,{headers:secret?{Authorization:'Bearer '+secret}:{}});
+const post=(value,origin='https://cabinet21.example')=>new Request(url,{method:'POST',headers:{'content-type':'application/json',origin},body:JSON.stringify(value)});
+test('storage, permissions, validation, pagination and admin route',async()=>{
+  assert.equal((await worker.fetch(post(data),{...env,ADMIN_INBOX_KEY:undefined})).status,503);
+  assert.equal((await worker.fetch(get(),env)).status,401);
+  assert.equal((await worker.fetch(get('wrong'),env)).status,401);
+  assert.equal((await worker.fetch(post({...data,phone:'bad'}),env)).status,400);
+  assert.equal((await worker.fetch(post({...data,website:'bot'}),env)).status,400);
+  assert.equal((await worker.fetch(post(data,'https://example.invalid'),env)).status,403);
+  assert.equal((await worker.fetch(post({...data,message:'x'.repeat(17000)}),env)).status,400);
+  assert.equal((await worker.fetch(post(data),{...env,CONTACT_LIMIT:{limit:async()=>({success:false})}})).status,429);
+  for(let i=0;i<26;i++) assert.equal((await worker.fetch(post(data),env)).status,201);
+  const res=await worker.fetch(get(SECRET),env);
+  assert.equal(res.status,200);
+  assert.match(res.headers.get('cache-control'),/no-store/);
+  const page=await res.json(); assert.equal(page.messages.length,25);
+  assert.equal(page.messages[0].phone,'09120000000'); assert.equal(page.messages[0].email,'test@example.invalid');
+  assert.equal(page.messages[0].message,data.message);
+  const next=await (await worker.fetch(get(SECRET,'?cursor='+page.cursor),env)).json();
+  assert.equal(next.messages.length,1); assert.equal(next.cursor,null);
+  assert.equal((await worker.fetch(get(SECRET,'?cursor=1 OR 1=1'),env)).status,400);
+  assert.equal((await worker.fetch(new Request('https://cabinet21.example/api/other'),env)).status,404);
+  const admin=await worker.fetch(new Request('https://cabinet21.example/admin'),env);
+  assert.equal(admin.headers.get('x-robots-tag'),'noindex, nofollow');
+});

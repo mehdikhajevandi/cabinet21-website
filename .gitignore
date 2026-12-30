@@ -1,1 +1,9 @@
 node_modules
+
+# Local secrets and Cloudflare cache
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+.wrangler/
