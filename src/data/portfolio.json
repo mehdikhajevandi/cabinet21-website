@@ -2,6 +2,76 @@
   "fa": {
     "items": [
       {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "نمای جزیره",
+        "description": "یکی از نماهای مجموعه طراحی سه‌بعدی کابینت ۲۱؛ جزیره با پایه شیاردار و نور طبیعی",
+        "material": "رنگ کرم، چوب و طرح سنگ",
+        "location": "مشخص نشده",
+        "year": "—",
+        "scope": "طراحی سه‌بعدی و رندر",
+        "image": "/images/cabinet21-ivory-wide.webp",
+        "highlights": [
+          "جزیره با پایه شیاردار و نور طبیعی"
+        ]
+      },
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "نمای کلی کابینت‌ها",
+        "description": "یکی از نماهای مجموعه طراحی سه‌بعدی کابینت ۲۱؛ قاب‌های نئوکلاسیک و نورپردازی خطی",
+        "material": "رنگ کرم، چوب و طرح سنگ",
+        "location": "مشخص نشده",
+        "year": "—",
+        "scope": "طراحی سه‌بعدی و رندر",
+        "image": "/images/cabinet21-ivory-front.webp",
+        "highlights": [
+          "قاب‌های نئوکلاسیک و نورپردازی خطی"
+        ]
+      },
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "نمای سنگ تیره",
+        "description": "یکی از نماهای مجموعه طراحی سه‌بعدی کابینت ۲۱؛ ترکیب کرم و سنگ تیره با تجهیزات توکار",
+        "material": "رنگ کرم، چوب و طرح سنگ",
+        "location": "مشخص نشده",
+        "year": "—",
+        "scope": "طراحی سه‌بعدی و رندر",
+        "image": "/images/cabinet21-ivory-dark.webp",
+        "highlights": [
+          "ترکیب کرم و سنگ تیره با تجهیزات توکار"
+        ]
+      },
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "ورودی و کمد",
+        "description": "یکی از نماهای مجموعه طراحی سه‌بعدی کابینت ۲۱؛ کمد ورودی، نشیمن و آینه نورپردازی‌شده",
+        "material": "رنگ کرم، چوب و طرح سنگ",
+        "location": "مشخص نشده",
+        "year": "—",
+        "scope": "طراحی سه‌بعدی و رندر",
+        "image": "/images/cabinet21-ivory-entry.webp",
+        "highlights": [
+          "کمد ورودی، نشیمن و آینه نورپردازی‌شده"
+        ]
+      },
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "جزئیات اجاق",
+        "description": "یکی از نماهای مجموعه طراحی سه‌بعدی کابینت ۲۱؛ بررسی جزئیات کابینت و سطح سنگی",
+        "material": "رنگ کرم، چوب و طرح سنگ",
+        "location": "مشخص نشده",
+        "year": "—",
+        "scope": "طراحی سه‌بعدی و رندر",
+        "image": "/images/cabinet21-ivory-detail.webp",
+        "highlights": [
+          "بررسی جزئیات کابینت و سطح سنگی"
+        ]
+      },
+      {
         "category": "Modern Kitchen",
         "categoryFa": "آشپزخانه مدرن",
         "title": "پروژه مدرن ولنجک",
@@ -69,6 +139,76 @@
   },
   "en": {
     "items": [
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "Island view",
+        "description": "One view of the Cabinet21 3D design collection: Fluted island and natural light.",
+        "material": "Ivory, wood and stone finishes",
+        "location": "Not specified",
+        "year": "—",
+        "scope": "3D design and visualization",
+        "image": "/images/cabinet21-ivory-wide.webp",
+        "highlights": [
+          "Fluted island and natural light"
+        ]
+      },
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "Cabinet elevation",
+        "description": "One view of the Cabinet21 3D design collection: Neoclassical frames and linear lighting.",
+        "material": "Ivory, wood and stone finishes",
+        "location": "Not specified",
+        "year": "—",
+        "scope": "3D design and visualization",
+        "image": "/images/cabinet21-ivory-front.webp",
+        "highlights": [
+          "Neoclassical frames and linear lighting"
+        ]
+      },
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "Dark stone elevation",
+        "description": "One view of the Cabinet21 3D design collection: Cream cabinets with dark stone and appliances.",
+        "material": "Ivory, wood and stone finishes",
+        "location": "Not specified",
+        "year": "—",
+        "scope": "3D design and visualization",
+        "image": "/images/cabinet21-ivory-dark.webp",
+        "highlights": [
+          "Cream cabinets with dark stone and appliances"
+        ]
+      },
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "Entry wardrobe",
+        "description": "One view of the Cabinet21 3D design collection: Entry storage, bench and illuminated mirror.",
+        "material": "Ivory, wood and stone finishes",
+        "location": "Not specified",
+        "year": "—",
+        "scope": "3D design and visualization",
+        "image": "/images/cabinet21-ivory-entry.webp",
+        "highlights": [
+          "Entry storage, bench and illuminated mirror"
+        ]
+      },
+      {
+        "category": "Neoclassical concept",
+        "categoryFa": "آلبوم طراحی نئوکلاسیک",
+        "title": "Cooktop detail",
+        "description": "One view of the Cabinet21 3D design collection: Detail of cabinetry and stone surface.",
+        "material": "Ivory, wood and stone finishes",
+        "location": "Not specified",
+        "year": "—",
+        "scope": "3D design and visualization",
+        "image": "/images/cabinet21-ivory-detail.webp",
+        "highlights": [
+          "Detail of cabinetry and stone surface"
+        ]
+      },
       {
         "category": "Modern Kitchen",
         "categoryFa": "آشپزخانه مدرن",
