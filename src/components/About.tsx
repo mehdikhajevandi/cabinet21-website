@@ -1,35 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLanguage } from "../i18n/LanguageContext";
-
-function AnimatedCounter({ value, suffix = "" }: { value: string; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const [display, setDisplay] = useState("0");
-
-  useEffect(() => {
-    if (!inView) return;
-    const numericPart = value.replace(/[^0-9]/g, "");
-    const target = parseInt(numericPart, 10);
-    if (isNaN(target)) { setDisplay(value); return; }
-
-    const prefix = value.match(/^[^0-9]*/)?.[0] ?? "";
-    const duration = 1500;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(eased * target);
-      setDisplay(`${prefix}${current}${suffix}`);
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, [inView, value, suffix]);
-
-  return <span ref={ref}>{display}</span>;
-}
 
 export default function About() {
   const { t } = useLanguage();
@@ -96,7 +66,7 @@ export default function About() {
                 className="border-s border-white/10 ps-4"
               >
                 <p className="serif-heading text-2xl font-semibold text-gradient-gold sm:text-3xl">
-                  <AnimatedCounter value={stat.value} />
+                  {stat.value}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-beige/60">{stat.label}</p>
               </motion.div>

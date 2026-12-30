@@ -10,11 +10,32 @@ const INSTAGRAM = "https://instagram.com/cabinet.21";
 export default function Contact() {
   const { t, lang } = useLanguage();
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const fa = lang === "fa";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
+    if (sending) return;
+    const form = e.currentTarget;
+    const fields = Object.fromEntries(new FormData(form).entries());
+    setSent(false); setSending(true); setError("");
+    try {
+      const response = await fetch("/api/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.ok !== true) {
+        setError(response.status === 400 ? (fa ? "لطفاً مشخصات و شماره تماس را بررسی کنید." : "Please check your contact details.") : (fa ? "پیام ارسال نشد؛ دوباره تلاش کنید یا تماس بگیرید." : "Message not sent. Please retry or call us."));
+        return;
+      }
+      setSent(true);
+      form.reset();
+    } catch {
+      setError(fa ? "ارتباط برقرار نشد. لطفاً دوباره تلاش کنید یا تماس بگیرید." : "Connection failed. Please retry or call us.");
+    } finally { setSending(false); }
   };
 
   return (
@@ -125,25 +146,27 @@ export default function Contact() {
             </h3>
             <input
               required
-              type="text"
+              type="text" name="name" autoComplete="name" maxLength={120} aria-label={t.contact.namePh}
               placeholder={t.contact.namePh}
               className="rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 text-sm text-beige-light placeholder:text-beige/40 outline-none transition-all duration-300 focus:border-[#b8935a]/60 focus:bg-white/[0.07] focus:shadow-lg focus:shadow-[#b8935a]/5"
             />
             <input
               required
-              type="tel"
+              type="tel" name="phone" autoComplete="tel" maxLength={30} aria-label={t.contact.phonePh}
               placeholder={t.contact.phonePh}
               dir="ltr"
               className="rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 text-sm text-beige-light placeholder:text-beige/40 outline-none transition-all duration-300 focus:border-[#b8935a]/60 focus:bg-white/[0.07] focus:shadow-lg focus:shadow-[#b8935a]/5"
             />
-            <textarea
+            <input type="email" name="email" autoComplete="email" maxLength={254} dir="ltr" aria-label={fa ? "ایمیل (اختیاری)" : "Email (optional)"} placeholder={fa ? "ایمیل (اختیاری)" : "Email (optional)"} className="rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 text-sm text-beige-light placeholder:text-beige/40 outline-none focus:border-gold/60" />
+            <div className="hidden" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+            <textarea name="message" maxLength={4000} aria-label={t.contact.messagePh}
               required
               rows={4}
               placeholder={t.contact.messagePh}
               className="resize-none rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 text-sm text-beige-light placeholder:text-beige/40 outline-none transition-all duration-300 focus:border-[#b8935a]/60 focus:bg-white/[0.07] focus:shadow-lg focus:shadow-[#b8935a]/5"
             />
             <button
-              type="submit"
+              type="submit" disabled={sending}
               className="mt-2 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e0bd85] to-[#b8935a] px-6 py-3.5 text-sm font-semibold text-[#0a0908] transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#b8935a]/20 cursor-pointer"
             >
               <AnimatePresence mode="wait">
@@ -166,11 +189,14 @@ export default function Contact() {
                     className="flex items-center gap-2"
                   >
                     <PiPaperPlaneTiltDuotone className="text-lg" />
-                    {t.contact.send}
+                    {sending ? (fa ? "در حال ارسال..." : "Sending...") : t.contact.send}
                   </motion.span>
                 )}
               </AnimatePresence>
             </button>
+            <p className="text-xs leading-relaxed text-beige/65">{fa ? "اطلاعات تماس فقط برای پیگیری درخواست مشاوره ذخیره می‌شود." : "Your contact details are stored only to respond to your consultation request."}</p>
+            {sent && <p role="status" className="rounded-xl border border-gold/30 p-3 text-sm text-gold-light">{fa ? "پیام شما ثبت شد. به‌زودی با شما تماس می‌گیریم." : "Your message has been saved. We’ll be in touch."}</p>}
+            {error && <p role="alert" className="rounded-xl border border-red-400/30 p-3 text-sm text-red-200">{error}</p>}
           </motion.form>
         </div>
       </div>

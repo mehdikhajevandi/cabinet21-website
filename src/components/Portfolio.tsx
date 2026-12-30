@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../i18n/LanguageContext";
 import portfolioData from "../data/portfolio.json";
@@ -48,6 +48,14 @@ export default function Portfolio() {
   >(null);
 
   const items = useMemo(() => portfolioData[lang].items, [lang]);
+  useEffect(() => {
+    if (!selectedProject) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedProject(null); };
+    document.addEventListener("keydown", close);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", close); document.body.style.overflow = previous; };
+  }, [selectedProject]);
 
   return (
     <section id="portfolio" className="relative bg-noir py-24 sm:py-32">
@@ -120,7 +128,7 @@ export default function Portfolio() {
                     </div>
                     <motion.div
                       initial={false}
-                      animate={{ height: active === i ? "auto" : 0, opacity: active === i ? 1 : 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
                       className="overflow-hidden"
                     >
                       <button
@@ -145,7 +153,7 @@ export default function Portfolio() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 py-6 backdrop-blur-sm"
+            role="dialog" aria-modal="true" aria-label={selectedProject.title} className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 px-4 py-6 backdrop-blur-sm"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
@@ -154,13 +162,13 @@ export default function Portfolio() {
               exit={{ opacity: 0, scale: 0.96, y: 20 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-[28px] border border-[#b8935a]/30 bg-[#111111] shadow-2xl shadow-black/60"
+              className="relative max-h-[90svh] w-full max-w-4xl overflow-y-auto rounded-[28px] border border-[#b8935a]/30 bg-[#111111] shadow-2xl shadow-black/60"
             >
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/50 text-xl text-beige-light transition hover:bg-black/70"
-                aria-label="Close project"
+                aria-label={lang === "fa" ? "بستن پروژه" : "Close project"} autoFocus
               >
                 ×
               </button>

@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../i18n/LanguageContext";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-const sections = ["home", "about", "services", "portfolio", "process", "contact"] as const;
+const sections = ["home", "about", "services", "tools", "portfolio", "process", "contact"] as const;
 
 export default function Navbar() {
-  const { t, dir } = useLanguage();
+  const { t, dir, lang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
@@ -59,7 +59,7 @@ export default function Navbar() {
           <span className="fa-only text-lg font-bold tracking-wide">کابینت ۲۱</span>
         </button>
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
           {sections.map((s) => (
             <button
               key={s}
@@ -68,7 +68,7 @@ export default function Navbar() {
                 active === s ? "text-[#e0bd85]" : "text-beige/80 hover:text-[#e0bd85]"
               }`}
             >
-              {t.nav[s]}
+              {s === "tools" ? (lang === "fa" ? "ابزارها" : "Tools") : t.nav[s]}
               {active === s && (
                 <motion.span
                   layoutId="nav-indicator"
@@ -127,7 +127,7 @@ export default function Navbar() {
                       : "text-beige/90 hover:bg-white/5"
                   }`}
                 >
-                  {t.nav[s]}
+                  {s === "tools" ? (lang === "fa" ? "ابزارها" : "Tools") : t.nav[s]}
                 </motion.button>
               ))}
             </div>
